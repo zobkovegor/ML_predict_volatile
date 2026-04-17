@@ -1,0 +1,97 @@
+{
+  "config": {
+    "tickers": [
+      "SBER",
+      "GAZP",
+      "LKOH",
+      "GMKN",
+      "NVTK",
+      "ROSN",
+      "TATN",
+      "SNGS",
+      "SNGSP",
+      "YNDX",
+      "MGNT",
+      "VTBR",
+      "ALRS",
+      "CHMF",
+      "NLMK",
+      "PLZL",
+      "POLY",
+      "MTSS",
+      "PHOR",
+      "IRAO"
+    ],
+    "data_start": "2020-01-01",
+    "train_end": "2024-06-30",
+    "val_end": "2025-03-31",
+    "test_end": "2025-12-30",
+    "n_features": 17,
+    "n_rows_total": 29978,
+    "n_rows_train": 21858,
+    "n_rows_val": 3635,
+    "n_rows_test": 4485,
+    "lgbm": {
+      "n_estimators": 1000,
+      "learning_rate": 0.05,
+      "early_stopping_rounds": 50,
+      "objective": "regression_l1",
+      "metric": "mae",
+      "random_state": 42
+    },
+    "catboost": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "early_stopping_rounds": 50,
+      "loss_function": "MAE",
+      "random_state": 42
+    },
+    "optuna": {
+      "n_trials": 20,
+      "timeout": null,
+      "cv_n_folds": 3
+    }
+  },
+  "val_metrics": {
+    "Baseline_RV21": {
+      "MAE": 0.012838568359042384,
+      "RMSE": 0.016659905229100994,
+      "R2": -0.2373699815321757,
+      "QLIKE": -6.513657988870374
+    },
+    "LightGBM": {
+      "MAE": 0.01020260290040906,
+      "RMSE": 0.015471755330768812,
+      "R2": -0.0671702274156949,
+      "QLIKE": -5.069796084916969
+    },
+    "CatBoost": {
+      "MAE": 0.010197661832445745,
+      "RMSE": 0.01539164726583987,
+      "R2": -0.056147868010987256,
+      "QLIKE": -5.24051964456007
+    }
+  },
+  "test_metrics": {
+    "Baseline_RV21": {
+      "MAE": 0.011125788636287244,
+      "RMSE": 0.014559358543039153,
+      "R2": -0.24239847838562012,
+      "QLIKE": -6.96366453336339
+    },
+    "LightGBM": {
+      "MAE": 0.008462273604206774,
+      "RMSE": 0.012961678709820512,
+      "R2": 0.015311348902407707,
+      "QLIKE": -5.996166180995249
+    },
+    "CatBoost": {
+      "MAE": 0.008486751978793852,
+      "RMSE": 0.012942165395819959,
+      "R2": 0.01827393976629399,
+      "QLIKE": -6.00174293060802
+    }
+  },
+  "lgbm_best_params": {},
+  "catboost_best_params": {}
+}
